@@ -1,65 +1,78 @@
-import { useState } from "react";
+import { useState } from 'react';
 
-function TodoItem({ value, indexNumber, todolist, setTodolist }) {
+function TodoItem({ todo, indexInFiltered, todolist, setTodolist }) {
   const [isEditing, setIsEditing] = useState(false);
-  const [editValue, setEditValue] = useState(value.text);
+  const [editValue, setEditValue] = useState(todo.text);
 
-  const deleteRow = () => {
-    const finalData = todolist.filter((v, i) => i !== indexNumber);
-    setTodolist(finalData);
-  };
+  // find real index in original todolist using id
+  const realIndex = todolist.findIndex(t => t.id === todo.id);
 
+  // Toggle complete by id
   const toggleComplete = () => {
-    const updatedList = [...todolist];
-    updatedList[indexNumber].completed = !updatedList[indexNumber].completed;
-    setTodolist(updatedList);
+    const updated = todolist.map(t =>
+      t.id === todo.id ? { ...t, completed: !t.completed } : t
+    );
+    setTodolist(updated);
   };
 
+  // Delete by id
+  const deleteRow = () => {
+    const updated = todolist.filter(t => t.id !== todo.id);
+    setTodolist(updated);
+  };
+
+  // Save edited text (keeps position same)
   const saveEdit = () => {
-    if (editValue.trim() === "") return;
+    const trimmed = editValue.trim();
+    if (!trimmed) return;
 
-    const updatedList = [...todolist];
-    updatedList[indexNumber].text = editValue;
-    setTodolist(updatedList);
+    // duplicate check (excluding current item)
+    if (todolist.some(t => t.text === trimmed && t.id !== todo.id)) {
+      alert("ToDo Name Already exists!");
+      return;
+    }
 
+    const updated = todolist.map(t =>
+      t.id === todo.id ? { ...t, text: trimmed } : t
+    );
+    setTodolist(updated);
     setIsEditing(false);
+  };
+
+  // Move up in original list
+  const moveUp = () => {
+    if (realIndex <= 0) return;
+    const updated = [...todolist];
+    [updated[realIndex - 1], updated[realIndex]] = [updated[realIndex], updated[realIndex - 1]];
+    setTodolist(updated);
+  };
+
+  // Move down in original list
+  const moveDown = () => {
+    if (realIndex === -1 || realIndex >= todolist.length - 1) return;
+    const updated = [...todolist];
+    [updated[realIndex + 1], updated[realIndex]] = [updated[realIndex], updated[realIndex + 1]];
+    setTodolist(updated);
   };
 
   return (
     <li>
-
-      <input
-        type="checkbox"
-        checked={value.completed}
-        onChange={toggleComplete}
-      />
+      <input type="checkbox" checked={todo.completed} onChange={toggleComplete} />
 
       {isEditing ? (
         <>
-          <input
-            type="text"
-            value={editValue}
-            onChange={(e) => setEditValue(e.target.value)}
-          />
+          <input value={editValue} onChange={(e) => setEditValue(e.target.value)} />
           <button onClick={saveEdit}>Save</button>
-          <button onClick={() => setIsEditing(false)}>Cancel</button>
+          <button onClick={() => { setIsEditing(false); setEditValue(todo.text); }}>Cancel</button>
         </>
       ) : (
         <>
-          <span
-            style={{
-              textDecoration: value.completed ? "line-through" : "none",
-              opacity: value.completed ? 0.6 : 1
-            }}
-          >
-            {value.text}
-          </span>
+          <span className={`val ${todo.completed ? 'completed' : ''}`}>{todo.text}</span>
 
           <button onClick={() => setIsEditing(true)}>Edit</button>
-
-          <span onClick={deleteRow} className="delete">
-            &times;
-          </span>
+          <button onClick={moveUp} title="Move up">&#8593;</button>
+          <button onClick={moveDown} title="Move down">&#8595;</button>
+          <span onClick={deleteRow} className="delete" title="Delete">&times;</span>
         </>
       )}
     </li>

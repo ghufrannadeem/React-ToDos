@@ -1,19 +1,22 @@
-import { useState } from "react";
+import { useState } from 'react';
 
 function TodoForm({ todolist, setTodolist }) {
   const [toname, setToname] = useState("");
 
-  const saveToDoList = (event) => {
-    event.preventDefault();
+  const saveToDoList = (e) => {
+    e.preventDefault();
+    const text = toname.trim();
+    if (!text) return;
 
-    if (toname.trim() === "") return;
-
-    if (!todolist.some(todo => todo.text === toname)) {
-      setTodolist([...todolist, { text: toname, completed: false }]);
-    } else {
+    // duplicate check by text
+    if (todolist.some(t => t.text === text)) {
       alert("ToDo Name Already exists!");
+      return;
     }
 
+    // Add new todo object with unique id
+    const newTodo = { id: Date.now(), text, completed: false };
+    setTodolist([...todolist, newTodo]);
     setToname("");
   };
 

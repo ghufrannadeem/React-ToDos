@@ -1,14 +1,14 @@
-import TodoItem from "./TodoItem";
+import TodoItem from './TodoItem';
 
 function TodoList({ todolist, filteredList, setTodolist }) {
   return (
     <div className="outerDiv">
       <ul>
-        {filteredList.map((value, index) => (
+        {filteredList.map((todo, idx) => (
           <TodoItem
-            key={index}
-            value={value}
-            indexNumber={index}
+            key={todo.id}
+            todo={todo}
+            indexInFiltered={idx}
             todolist={todolist}
             setTodolist={setTodolist}
           />
