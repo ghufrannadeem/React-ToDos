@@ -9,8 +9,9 @@
 .outerDiv { margin-top: 30px; }
 .outerDiv ul { list-style-type: none; padding: 0; display: flex; justify-content: flex-start; align-items: center; flex-wrap: wrap; }
 .outerDiv ul li { position: relative; padding: 10px 5px; background-color: #dbdbdb; border: 1px solid #ccc; border-radius: 3px; width: 100%; margin-bottom: 8px; display: flex; justify-content: flex-end; align-items: center; }
+.outerDiv ul span { margin-right: auto; }
 .outerDiv ul li span.val, .outerDiv ul li input[type="text"] { margin-right: auto; } 
-.outerDiv ul li span.delete { background-color: red; width: 18px; height: 18px; border-radius: 50%; display: flex; justify-content: center; align-items: center; color: white; top: 12px; font-weight: bold; font-size: 14px; line-height: 0; margin-left: 3px; cursor: pointer; }
+.outerDiv ul li span.delete { background-color: red; width: 18px; height: 18px; border-radius: 50%; display: flex; justify-content: center; align-items: center; color: white; top: 12px; font-weight: bold; font-size: 14px; line-height: 0; margin-left: 3px; cursor: pointer; margin-right: 10px;  margin-left: 10px; }
 
 
 
